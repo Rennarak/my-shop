@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game Shop System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandArea">
+      <div class="brandRow">
+        <img id="siteLogo" class="siteLogo" alt="logo" style="display:none" />
+        <div class="logoText">
+          <div class="logo" id="siteName">GameShop<span class="dot">.</span></div>
+          <div class="sub" id="siteTagline">ขายของในเกม • วงล้อสุ่ม • Balance • Admin</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav" id="navPublic">
+      <a class="navlink" href="#/store">ร้าน</a>
+      <a class="navlink" href="#/wheel">วงล้อสุ่ม</a>
+      <a class="navlink" href="#/topup">เติมเงิน</a>
+      <a class="navlink" href="#/login">เข้าสู่ระบบ</a>
+    </nav>
+
+    <nav class="nav" id="navAuthed" style="display:none">
+      <a class="navlink" href="#/store">ร้าน</a>
+      <a class="navlink" href="#/wheel">วงล้อสุ่ม</a>
+      <a class="navlink" href="#/topup">เติมเงิน</a>
+      <a class="navlink" href="#/inventory">คลัง</a>
+      <a class="navlink" href="#/orders">ออเดอร์</a>
+      <a class="navlink admin" id="adminLink" href="#/admin" style="display:none">แอดมิน</a>
+
+      <!-- โปรไฟล์ขวาสุด -->
+      <a class="navlink profileLink" href="#/profile" id="profileLink">
+        <img id="avatarTop" class="avatarTop" alt="avatar" />
+        <span id="topUsername">โปรไฟล์</span>
+      </a>
+    </nav>
+
+    <div class="right">
+      <div class="pill" id="balancePill" style="display:none">💰 <span id="balanceText">0</span> 🪙</div>
+      <button class="btn ghost theme-toggle" id="themeToggleBtn" title="เปลี่ยน Dark/Light Mode">🌙</button>
+      <button class="btn ghost" id="logoutBtn" style="display:none">ออกจากระบบ</button>
+      <a class="btn primary" id="loginBtn" href="#/login">เข้าสู่ระบบ</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="cardhead">
+        <div>
+          <h1 id="pageTitle">Loading…</h1>
+          <div class="muted" id="pageSub">—</div>
+        </div>
+        <div class="row" style="gap:10px">
+          <span class="badge" id="whoami">guest</span>
+          <span class="badge">localStorage</span>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" style="display:none"></div>
+
+      <!-- Announcement HERO Slider -->
+      <div id="announceSlot"></div>
+
+      <div id="view"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="muted">เดโม่นี้ไม่มี server — ทุกอย่างเก็บใน localStorage</div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Title</div>
+        <button class="btn ghost" id="modalClose" data-close="1">ปิด</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

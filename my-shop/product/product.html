@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>รายละเอียดสินค้า</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="link" href="../index.html"><strong>← กลับหน้ารวมสินค้า</strong></a>
+      <small class="muted">Product detail</small>
+    </div>
+
+    <div class="search">
+      <input id="fakeSearch" disabled value="(หน้านี้เป็นรายละเอียดสินค้า)" />
+    </div>
+
+    <button id="cartBtn" class="cart-btn">
+      🛒 ตะกร้า <span id="cartCount" class="badge">0</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section>
+      <div id="detail"></div>
+    </section>
+
+    <aside id="cartPanel" class="cart hidden">
+      <h3>ตะกร้าสินค้า</h3>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>รวม: <strong id="cartTotal">0</strong> บาท</div>
+        <button id="clearCart" class="danger">ล้างตะกร้า</button>
+        <a class="btn primary link" href="../checkout/checkout.html" style="text-align:center">ไปชำระเงิน (เดโม่)</a>
+      </div>
+    </aside>
+  </main>
+
+  <script src="product.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout (Demo)</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="link" href="../index.html"><strong>← กลับหน้ารวมสินค้า</strong></a>
+      <small class="muted">Checkout demo</small>
+    </div>
+
+    <div class="search">
+      <input id="fakeSearch" disabled value="(หน้านี้เป็น checkout เดโม่)" />
+    </div>
+
+    <button id="cartBtn" class="cart-btn">
+      🛒 ตะกร้า <span id="cartCount" class="badge">0</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="panel">
+        <h3>ข้อมูลผู้สั่งซื้อ</h3>
+
+        <div class="split">
+          <div>
+            <label class="label">ชื่อ-นามสกุล *</label>
+            <input id="fullName" type="text" placeholder="เช่น สมชาย ใจดี" />
+          </div>
+          <div>
+            <label class="label">เบอร์โทร *</label>
+            <input id="phone" type="tel" placeholder="เช่น 0999999999" />
+          </div>
+        </div>
+
+        <label class="label">อีเมล (ไม่บังคับ)</label>
+        <input id="email" type="email" placeholder="เช่น you@example.com" />
+
+        <label class="label">ที่อยู่จัดส่ง *</label>
+        <textarea id="address" placeholder="บ้านเลขที่ / ถนน / แขวง-เขต / จังหวัด / รหัสไปรษณีย์"></textarea>
+
+        <label class="label">วิธีชำระเงิน</label>
+        <select id="payment">
+          <option value="cod">เก็บเงินปลายทาง (เดโม่)</option>
+          <option value="card">บัตรเครดิต (เดโม่)</option>
+          <option value="promptpay">PromptPay (เดโม่)</option>
+        </select>
+
+        <div class="hr"></div>
+        <button id="placeOrder" class="btn primary">ยืนยันคำสั่งซื้อ (เดโม่)</button>
+        <div id="msg" style="margin-top:10px"></div>
+
+        <div class="muted" style="margin-top:8px">
+          * เดโม่เท่านั้น: กดแล้วจะบันทึกออเดอร์ไว้ใน localStorage (ไม่ได้ตัดเงินจริง)
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h3>สรุปออเดอร์</h3>
+      <div id="orderItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>รวม: <strong id="orderTotal">0</strong> บาท</div>
+        <div class="muted">ค่าจัดส่ง: 0 บาท (เดโม่)</div>
+        <div class="hr"></div>
+        <div><strong>ยอดสุทธิ: <span id="grandTotal">0</span> บาท</strong></div>
+      </div>
+    </aside>
+
+    <aside id="cartPanel" class="cart hidden">
+      <h3>ตะกร้าสินค้า</h3>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>รวม: <strong id="cartTotal">0</strong> บาท</div>
+        <button id="clearCart" class="danger">ล้างตะกร้า</button>
+        <a class="btn ghost link" href="../index.html" style="text-align:center">กลับไปเลือกสินค้า</a>
+      </div>
+    </aside>
+  </main>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
